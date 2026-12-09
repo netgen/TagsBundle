@@ -3,7 +3,7 @@
 
     class TagsValidator extends ibexa.BaseFieldValidator {
         validateTags(event) {
-            const fieldContainer = event.currentTarget.closest(SELECTOR_FIELD);
+            const fieldContainer = event.target.closest(SELECTOR_FIELD);
             const isRequired = fieldContainer && fieldContainer.classList.contains('ibexa-field-edit--required');
             const isEmpty = !event.target.value;
             const isError = isRequired && isEmpty;
