@@ -596,6 +596,11 @@
     var tagId = $(e.target).closest('li[role="treeitem"]').attr('id');
     var tag = this.autocomplete_tags.indexed[tagId];
 
+    // Tree nodes which are not fetched tags (e.g. "Top level tags" root node) cannot be added.
+    if (!tag) {
+      return;
+    }
+
     if (this.tag_is_selected(tag)) {
       return;
     }
